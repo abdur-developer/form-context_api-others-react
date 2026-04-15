@@ -1,33 +1,41 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+// import Form from './component/Form'
+// import FormByCustomHook from './component/FormByCustomHook'
+// import FormByRef from './component/FormByRef'
+// import FormByState from './component/FormByState'
+import FormReuse from './component/FormReuse'
+import GrandFather from './tree/GrandFather';
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  const inputList = ["name", "email", "password"];
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(e.target.name.value);
+    console.log(e.target.email.value);
+    console.log(e.target.password.value);
+  }
+  const inputList2 = ["father", "mother"];
+  const handleSubmit2 = (e) => {
+    e.preventDefault();
+    console.log(e.target.father.value);
+    console.log(e.target.mother.value);
+  }
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      {/* <Form/> */}
+      {/* <FormByState/> */}
+      {/* <FormByRef/> */}
+      {/* <FormByCustomHook/> */}
+
+      {/* <FormReuse data={inputList} formName="First" handleSubmit={handleSubmit}>
+        <p>This is first reuseable Form</p>
+      </FormReuse>
+      <hr />
+      <FormReuse data={inputList2} formName="second" handleSubmit={handleSubmit2}>
+        <p>Enter Your Father and mother name</p>
+      </FormReuse> */}
+
+      <GrandFather/>
     </>
   )
 }
